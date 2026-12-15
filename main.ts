@@ -23,6 +23,17 @@
 // reads. Decisions come only from hello caps, batch slots, events, marks
 // and fills, and orders are emitted in a stable sorted order.
 
+// Coordinator note, 15 Dec run: this entry deliberately trades breadth for
+// selectivity. A coin must prove that a crowd, not one loud wallet, is
+// pushing it before any ticket is risked, because single-wallet pumps on
+// fresh mints usually reverse before a paper fill can exit. Small tickets
+// across many mints keep any one rug from mattering, quick layered exits
+// bank the first leg of a move instead of round-tripping it, and the
+// probe path only exists to satisfy the distinct-mint guardrail late in
+// the window. The equity brake is the last line of defence: when the
+// book is slipping, size comes down first and new risk stops entirely
+// if the slide continues, so the final window can still end positive.
+
 import { LAMPORTS_PER_SOL, runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = Number(LAMPORTS_PER_SOL);
